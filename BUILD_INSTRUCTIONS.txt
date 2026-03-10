@@ -1,0 +1,88 @@
+========================================
+POKÉMON HUNT ASSISTANT - BUILD GUIDE
+========================================
+
+This application works on both Windows and macOS. You must build on each platform separately.
+
+========================================
+WINDOWS BUILD
+========================================
+
+1. Install Dependencies:
+   pip install customtkinter pyautogui pytesseract pillow pyinstaller
+
+2. Install Tesseract OCR:
+   - Download installer: https://github.com/UB-Mannheim/tesseract/wiki
+   - Run the installer (default path: C:\Program Files\Tesseract-OCR)
+   - Verify installation
+
+3. Create the Executable:
+   pyinstaller --onefile --windowed --name "Pokemon Hunt Assistant" gui.py
+
+4. Find Your App:
+   Your executable will be in the 'dist' folder as "Pokemon Hunt Assistant.exe"
+
+5. Distribute:
+   You can now share the .exe file (users don't need Python installed)
+
+========================================
+MACOS BUILD (BUILD ON A MAC)
+========================================
+
+1. Install Homebrew (if not already installed):
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+2. Install Tesseract via Homebrew:
+   brew install tesseract
+
+3. Install Python Dependencies:
+   pip install customtkinter pyautogui pytesseract pillow pyinstaller
+
+4. Create the Executable:
+   pyinstaller --onefile --windowed --name "Pokemon Hunt Assistant" gui.py
+
+5. Find Your App:
+   Your executable will be in the 'dist' folder as "Pokemon Hunt Assistant"
+
+6. Run the App:
+   - Double-click the app in Finder, OR
+   - From terminal: ./dist/Pokemon\ Hunt\ Assistant
+
+7. Important - First Run Security:
+   - macOS may prevent the app from running
+   - Go to System Preferences > Security & Privacy > General
+   - Click "Open Anyway" next to the app
+   - OR right-click the app and select Open
+
+========================================
+CROSS-PLATFORM NOTES
+========================================
+
+✓ The code is now platform-agnostic:
+  - Automatically detects Windows/macOS/Linux
+  - Sets correct Tesseract path for each OS
+  - All dependencies are cross-platform
+
+✗ You CANNOT build a Mac app from Windows (or vice versa):
+  - PyInstaller builds for the OS it's running on
+  - Build on Windows → .exe (Windows only)
+  - Build on Mac → app (Mac only)
+
+========================================
+TROUBLESHOOTING
+========================================
+
+Windows:
+  - "Tesseract not found": Make sure Tesseract is installed in C:\Program Files\Tesseract-OCR
+  - "Module not found": Run: pip install [module_name]
+
+macOS:
+  - "Tesseract not found": Run: brew install tesseract
+  - "App won't open": Check Security & Privacy settings (see above)
+  - "Permission denied": Run: chmod +x dist/"Pokemon Hunt Assistant"
+
+Both:
+  - Test before creating executable: python gui.py
+  - Use virtual environment (recommended):
+    python -m venv venv
+    source venv/bin/activate  (Mac/Linux) or venv\Scripts\activate (Windows)
